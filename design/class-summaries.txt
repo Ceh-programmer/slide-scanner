@@ -1,0 +1,148 @@
+Class Summaries and Design
+SlideOrderController
+Type: REST Controller
+
+Purpose: Handles HTTP requests related to slide orders
+
+Endpoints:
+GET /api/orders – Admin: view all orders
+GET /api/orders/user/{id} – User: view their orders
+POST /api/orders/user/{id} – User: submit new slide order
+GET /api/orders/user/{id}/{orderId} – Get order status by ID
+PUT /api/orders/{orderId} – Admin: update scan status
+DELETE /api/orders/{orderId} – Admin: delete order
+Security: Uses @PreAuthorize("hasRole('ROLE_ADMIN')") where required
+
+JdbcSlideOrderDao
+Type: DAO Implementation
+Implements: SlideOrderDao
+Purpose: Provides SQL logic for reading and writing slide orders
+Key Methods:
+getAllOrders()
+getOrdersByUserId(int userId)
+getOrderById(int slideId)
+createOrder(SlideOrder newOrder)
+updateOrderStatus(int slideId, String newStatus)
+updateScanStatus(int slideId, String newStatus)
+deleteOrder(int slideId)
+Extras: Maps SlideOrder and associated StainType objects
+
+JdbcStainTypeDao
+Type: DAO Implementation
+Implements: StainTypeDao
+Purpose: Handles SQL queries for stain types
+Key Methods:
+getAllStainTypes()
+getStainTypeById(int id)
+
+JdbcUserDao
+Type: DAO Implementation
+Implements: UserDao
+Purpose: Handles user creation, retrieval, and authentication
+Key Methods:
+findByUsername(String username)
+getUserById(int id)
+createUser(User user)
+getUsers()
+
+SlideOrderDao
+Type: Interface
+Purpose: Abstract interface for slide order operations
+Methods:
+getAllOrders()
+getOrdersByUserId(int userId)
+getOrderById(int slideId)
+createOrder(SlideOrder newOrder)
+updateOrderStatus(int slideId, String newStatus)
+updateScanStatus(int slideId, String newStatus)
+deleteOrder(int slideId)
+
+StainTypeDao
+Type: Interface
+Purpose: Abstract interface for managing stain types
+Methods:
+getAllStainTypes()
+getStainTypeById(int id)
+
+UserDao
+Type: Interface
+Purpose: Abstract interface for user authentication and lookup
+Methods:
+findByUsername(String username)
+getUserById(int id)
+createUser(User user)
+getUsers()
+
+SlideOrder
+Type: Model Class
+Purpose: Represents a submitted slide order
+Fields:
+int slideId
+int userId
+String notes
+LocalDateTime dateReceived
+String scanStatus
+LocalDateTime dateScanned
+String resultUrl
+boolean isReturned
+List<StainType> stains
+Methods: Standard getters and setters
+
+SlideStain
+Type: Model Class
+Purpose: Represents the join table between a slide and one or more stains
+Fields:
+int slideId
+int stainTypeId
+Notes: Used primarily for mapping database relationships
+
+StainType
+Type: Model Class
+Purpose: Represents a type of staining treatment for slides
+Fields:
+int stainTypeId
+String name
+String description
+BigDecimal cost
+Methods: Standard getters and setters
+StatusUpdateRequest
+Type: DTO
+Purpose: Carries a new scan status value for update endpoints
+Fields:
+String newStatus
+Validation:
+@NotEmpty(message = "New status must not be empty")
+
+User
+Type: Model Class
+Purpose: Represents an application user
+Fields:
+int id
+String username
+String hashedPassword
+String role
+String emailAddress
+String phoneNumber
+String shippingAddress
+Methods:
+Getters/setters
+equals() and hashCode() (excluding password)
+toString()
+
+JdbcUserDaoTest
+Type: Integration Test
+Purpose: Verifies that JdbcUserDao methods interact with the database correctly
+Test Focus Areas:
+createUser()
+findByUsername()
+getUsers()
+Notes: Uses test database and @BeforeEach for setup
+JdbcSlideOrderDaoTest
+Type: Integration Test
+Purpose: Verifies that slide orders are inserted, retrieved, and updated correctly
+Test Focus Areas:
+createOrder()
+getOrderById()
+updateScanStatus()
+deleteOrder()
+Notes: Populates data using test schema/data files

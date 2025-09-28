@@ -1,0 +1,15 @@
+User Stories - Slide Scanner App
+
+1. As an authenticated user, I can view all of my submitted slide orders.
+
+2. As an authenticated user, I can view the status of a scan.
+
+3. As an authenticated user, I can submit a new slide order with notes and stain selection.
+
+4. As an admin, I can view all users' slide orders.
+
+5. As an admin, I can update the scan status of any slide order.
+
+6. As an admin, I can delete any slide order.
+
+// Future plan 7. As an authenticated user, I can view a shopping cart showing the total cost of my slide orders.

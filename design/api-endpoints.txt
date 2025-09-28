@@ -1,0 +1,79 @@
+API Endpoint Design - Slide Scanner App
+
+Endpoint: /login
+Method: POST
+Query Parameters: None
+Description: Log in and receive a JWT token
+Success: 200
+Error: 400, 401
+Authentication: None
+
+Endpoint: /register
+Method: POST
+Query Parameters: None
+Description: Register a new user
+Success: 201
+Error: 400, 422
+Authentication: None
+
+Endpoint: /api/orders/user/{id}
+Method: GET
+Query Parameters: None
+Description: Get all slide orders for a specific user
+Success: 200
+Error: 404
+Authentication: Required
+
+Endpoint: /api/orders/user/{id}
+Method: POST
+Query Parameters: None
+Description: Submit a new slide order
+Success: 201
+Error: 400, 404, 422
+Authentication: Required
+
+Endpoint: /api/orders/user/{id}/{orderId}
+Method: GET
+Query Parameters: None
+Description: Get the status of a specific slide order
+Success: 200
+Error: 404
+Authentication: Required
+
+Endpoint: /api/orders
+Method: GET
+Query Parameters: None
+Description: Admin: View all slide orders
+Success: 200
+Error: 403, 404
+Authentication: ADMIN
+
+Endpoint: /api/orders/{orderId}
+Method: PUT
+Query Parameters: None
+Description: Admin: Update the scan status of a slide order
+Success: 200
+Error: 403, 404, 422
+Authentication: ADMIN
+
+Endpoint: /api/orders/{orderId}
+Method: DELETE
+Query Parameters: None
+Description: Admin: Delete a slide order
+Success: 204
+Error: 403, 404
+Authentication: ADMIN
+
+Endpoint: /api/orders/{orderId}
+Method: GET
+Description: Admin or User: Get details of a single slide order
+Success: 200
+Error: 403, 404
+Authentication: Required
+
+Endpoint: /api/stains
+Method: GET
+Description: Get list of all available stain types
+Success: 200
+Error: 404
+Authentication: Required
